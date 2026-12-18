@@ -1,0 +1,255 @@
+/* Iteration 3 overrides, layered over iteration-2.css. */
+/* Symbol, name-and-claim block and Contact share one centre line. */
+.iteration-3 .site-top { align-items: center; }
+/* The symbol sits slightly above the shared centre line. */
+.iteration-3 .site-mark { transform: translateY(-.45vw); }
+/* The browser moves each full-height section directly with the scroll gesture. */
+html:has(.iteration-3) { scroll-behavior: auto; }
+.iteration-3 { height: auto; isolation: isolate; }
+/* A stationary, tint-free softening layer avoids repainting a moving page mask. */
+.iteration-3 .header-softening {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  height: var(--header-soften-end, 84px);
+  pointer-events: none;
+  visibility: hidden;
+  background: transparent;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+.iteration-3.has-header-softening .header-softening { visibility: visible; }
+.iteration-3 .site-top { z-index: 50; }
+.iteration-3 .curtain-viewport { z-index: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .iteration-3 { --viewport-height: 100dvh; }
+  .iteration-3 .curtain-viewport { position: relative; height: auto; overflow: clip; }
+  /* Room for native momentum to cross the seam before it is rebased. */
+  .iteration-3 .curtain-viewport::after { content: ''; display: block; height: var(--viewport-height); background: var(--opening-bg); }
+  .iteration-3 .curtain-scene {
+    position: relative;
+    inset: auto;
+    height: var(--viewport-height);
+    transform: none;
+    will-change: auto;
+  }
+}
+/* Contact sits slightly above the shared centre line. */
+.iteration-3 .site-top .contact-group { transform: translateY(-.3vw); }
+/* About Us, placed as Figma 77:250 (1482 × 834): copy at x 110, y 321, 608 wide; sketch at x 813, 558 wide, the copy block (STUDIO + body) and the sketch drawing share one horizontal centre line (user markup, 24 Nov). */
+.iteration-3 .curtain-studio-split { display: block; padding: 0; }
+.iteration-3 .curtain-studio-split .studio-copy { position: absolute; left: 7.42vw; top: calc(35.4svh + 12.03vw); width: 41vw; max-width: none; margin: 0; transform: translateY(-50%); } /* the copy block (STUDIO + body) is centred on the sketch's drawing, which sits 45.2 % down its image */
+.iteration-3 .curtain-studio-split .studio-copy h2 { margin: 0 0 1.55vw; }
+.iteration-3 .curtain-studio-split .studio-copy p + p { margin-top: 1em; }
+.iteration-3 .curtain-studio-split > img { position: absolute; left: 54.86vw; top: 35.4svh; width: 37.65vw; height: auto; max-height: none; margin: 0; }
+@media (max-width: 700px) {
+  .iteration-3:is(.layout-phone-a, .showcase-responsive) .site-top .contact-group[data-tone] {
+    position: absolute;
+    top: 50%;
+    right: 5vw;
+    transform: translateY(-50%);
+  }
+  .iteration-3:is(.layout-phone-a, .showcase-responsive) .scroll-cue {
+    bottom: max(18px, env(safe-area-inset-bottom));
+    font-size: 9px;
+    gap: 4px;
+  }
+  .iteration-3:is(.layout-phone-a, .showcase-responsive) .scroll-cue svg { width: 9px; height: 12px; }
+  .iteration-3 .curtain-studio-split { display: grid; padding: 14svh 6vw 6svh; }
+  .iteration-3 .curtain-studio-split .studio-copy, .iteration-3 .curtain-studio-split > img { position: static; width: auto; }
+  .iteration-3 .curtain-studio-split > img { width: 100%; }
+  .iteration-3 .curtain-studio-split .studio-copy { transform: none; }
+  .iteration-3 .curtain-studio-split .studio-copy h2 { margin-bottom: .9em; }
+}
+/* Symbol scaled to 70 %. */
+.iteration-3 .site-mark { width: calc(1.9vw * .7); }
+/* A slim visible pill inside a full-height tap target, on desktop and mobile. */
+.iteration-3 .site-top .contact-group[data-tone] .contact-button {
+  --contact-feedback: 120ms;
+  --contact-feedback-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  box-sizing: border-box;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--contact-font);
+  font-size: max(12px, .8vw);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+  transition: none;
+}
+.iteration-3 .site-top .contact-group[data-tone] .contact-button::before {
+  inset: 7px 0;
+  border-radius: 9999px;
+  background: transparent;
+  border: 1px solid currentColor;
+  transform: none;
+  transition: transform var(--contact-feedback) var(--contact-feedback-ease);
+}
+.iteration-3 .site-top .contact-group[data-tone] .contact-button:is(:hover, :focus-visible) {
+  background: transparent;
+  color: inherit;
+}
+.iteration-3 .site-top .contact-group[data-tone] .contact-button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.iteration-3 .site-top .contact-group[data-tone] .contact-button[data-input=keyboard]:focus-visible::before {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.iteration-3 .site-top .contact-group[data-tone] .contact-button:active { transform: none; }
+.iteration-3 .site-top .contact-group[data-tone] .contact-button:active::before { transform: scale(.97); }
+.iteration-3 .site-top .contact-swap {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  opacity: 1;
+  transition: opacity var(--contact-feedback) var(--contact-feedback-ease);
+}
+@starting-style { .iteration-3 .site-top .contact-swap { opacity: 0; } }
+.iteration-3 .site-top .contact-text { white-space: nowrap; }
+.iteration-3 .site-top .contact-copy { flex: none; width: 16px; height: 16px; }
+.iteration-3 .contact-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) {
+  .iteration-3 .site-top .contact-swap,
+  .iteration-3 .site-top .contact-group[data-tone] .contact-button::before { transition: none; }
+  .iteration-3 .site-top .contact-group[data-tone] .contact-button:active::before { transform: none; }
+}
+
+@media (max-width: 700px) {
+  .iteration-3 .site-top .contact-group[data-tone] .contact-button { font-size: 10px; padding-inline: 11px; }
+}
+
+/* Header on a phone: the symbol and name keep one line with Contact. */
+@media (max-width: 700px) {
+  .iteration-3 .site-top { top: 4.6vw; padding: 0 5vw; }
+  .iteration-3 .site-mark { width: 7vw; transform: none; }
+  .iteration-3 .site-name { font-size: 13px; }
+  .iteration-3 .site-stack-wordmark-only .site-name,
+  .iteration-3.showcase-responsive .site-name { font-size: 20px; }
+  .iteration-3:is(.showcase-responsive, :has(.site-stack-wordmark-only)) .site-mark { width: auto; height: 32px; }
+  .iteration-3 .site-claim { font-size: 11px; }
+  .iteration-3.showcase-responsive .site-claim { display: none; }
+  .iteration-3 .site-stack { gap: 5px; }
+  .iteration-3 .site-top .contact-group { transform: none; }
+}
+
+/* Mobile layouts M2–M5 (Figma 89:298). The stage is the 402 × 874 phone frame, scaled to the screen: --px is one Figma pixel. Frame order is detail L, widescreen W, detail R. */
+.iteration-3:is(.layout-phone-a, .layout-phone-b, .layout-phone-c, .layout-phone-d) .gallery-stage { --px: min(100vw / 402, var(--viewport-height, 100svh) / 874); display: block; inset: auto; left: 50%; top: 50%; width: calc(402 * var(--px)); height: calc(874 * var(--px)); margin: 0; transform: translate(-50%, -50%); }
+.iteration-3:is(.layout-phone-a, .layout-phone-b, .layout-phone-c, .layout-phone-d) .gallery-frame { position: absolute; }
+.iteration-3:is(.layout-phone-a, .layout-phone-b, .layout-phone-c, .layout-phone-d) .frame-detail { z-index: 1; }
+.iteration-3:is(.layout-phone-a, .showcase-responsive) .frame-detail { --phone-left: 81; --phone-width: 240; --phone-height: 240; }
+.iteration-3:is(.layout-phone-a, .showcase-responsive) .frame-detail:nth-child(1) { --phone-top: 101; }
+.iteration-3:is(.layout-phone-a, .showcase-responsive) .frame-detail:nth-child(3) { --phone-top: 579; }
+.iteration-3:is(.layout-phone-a, .showcase-responsive) .frame-wide { --phone-left: 9; --phone-top: 352; --phone-width: 384; --phone-height: 216; }
+.iteration-3.layout-phone-a .gallery-frame {
+  left: calc(var(--phone-left) * var(--px)); top: calc(var(--phone-top) * var(--px));
+  width: calc(var(--phone-width) * var(--px)); height: calc(var(--phone-height) * var(--px));
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .iteration-3.showcase-responsive .gallery-stage {
+    --px: min(100vw / 402, var(--viewport-height, 100svh) / 874);
+    display: block; inset: auto; left: 50%; top: 50%; width: calc(402 * var(--px)); height: calc(874 * var(--px));
+    margin: 0; transform: translate(-50%, -50%);
+  }
+  .iteration-3.showcase-responsive .gallery-frame {
+    position: absolute; left: calc(var(--phone-left) * var(--px)); top: calc(var(--phone-top) * var(--px));
+    width: calc(var(--phone-width) * var(--px)); height: calc(var(--phone-height) * var(--px));
+  }
+  .iteration-3.showcase-responsive .frame-detail { z-index: 1; }
+}
+.iteration-3.layout-phone-b .frame-detail { left: calc(81 * var(--px)); width: calc(240 * var(--px)); height: calc(240 * var(--px)); }
+.iteration-3.layout-phone-b .frame-detail:nth-child(1) { top: calc(81 * var(--px)); }
+.iteration-3.layout-phone-b .frame-detail:nth-child(3) { top: calc(613 * var(--px)); }
+.iteration-3.layout-phone-b .frame-wide { left: 0; top: calc(258 * var(--px)); width: calc(402 * var(--px)); height: calc(405 * var(--px)); }
+.iteration-3:is(.layout-phone-c, .layout-phone-d) .frame-detail { width: calc(192 * var(--px)); height: calc(192 * var(--px)); }
+.iteration-3:is(.layout-phone-c, .layout-phone-d) .frame-detail:nth-child(1) { left: calc(5 * var(--px)); }
+.iteration-3:is(.layout-phone-c, .layout-phone-d) .frame-detail:nth-child(3) { left: calc(205 * var(--px)); }
+.iteration-3:is(.layout-phone-c, .layout-phone-d) .frame-wide { left: calc(5 * var(--px)); width: calc(392 * var(--px)); height: calc(402 * var(--px)); }
+.iteration-3.layout-phone-c .frame-wide { top: calc(171 * var(--px)); }
+.iteration-3.layout-phone-c .frame-detail { top: calc(581 * var(--px)); }
+.iteration-3.layout-phone-d .frame-wide { top: calc(335 * var(--px)); }
+.iteration-3.layout-phone-d .frame-detail { top: calc(137 * var(--px)); }
+
+/* On narrow screens the wordmark leaves the grid as Contact expands from the right. */
+.iteration-3 .site-top { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .iteration-3 .site-top .contact-group { grid-column: 3; }
+  .iteration-3 .site-top:has(.contact-button:not([data-state=rest])) .site-stack { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .iteration-3 .site-top:has(.contact-button:not([data-state=rest])) .site-stack {
+      display: flex;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      animation: contact-wordmark-out 90ms ease-in forwards;
+    }
+  }
+}
+@keyframes contact-wordmark-out {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+@media (width < 768px) {
+  .iteration-3 .site-top .contact-group[data-tone] .contact-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .iteration-3 .site-top .contact-group[data-tone] .contact-button:active { transform: none; }
+  .iteration-3.showcase-responsive .studio-copy .type-body { font-size: 1rem; }
+}
+@media (max-width: 700px) and (orientation: landscape) {
+  .iteration-3.showcase-responsive .curtain-studio-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: 5vw;
+    padding-block: 80px 36px;
+  }
+  .iteration-3.showcase-responsive .studio-copy { max-height: 100%; overflow: auto; }
+  .iteration-3.showcase-responsive .studio-copy h2 { font-size: 1.25rem; margin-bottom: .4rem; }
+  .iteration-3.showcase-responsive .studio-copy .type-body { line-height: 1.35; }
+  .iteration-3.showcase-responsive .curtain-studio-split > img { max-height: 100%; }
+}
+@media (max-width: 700px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .iteration-3.showcase-responsive .gallery-stage {
+    --px: min(100vw / 402, (var(--viewport-height, 100svh) - 112px) / 874);
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .iteration-3:is(.layout-phone-a, .showcase-responsive) .gallery-stage {
+    --px: min(100vw / 402, (var(--viewport-height, 100svh) - 120px) / 786);
+    top: calc(50% + 6px);
+    height: calc(786 * var(--px));
+  }
+  .iteration-3:is(.layout-phone-a, .showcase-responsive) .frame-detail { --phone-left: 72; --phone-width: 258; --phone-height: 258; }
+  .iteration-3:is(.layout-phone-a, .showcase-responsive) .frame-detail:nth-child(1) { --phone-top: 0; }
+  .iteration-3:is(.layout-phone-a, .showcase-responsive) .frame-wide { --phone-top: 285; }
+  .iteration-3:is(.layout-phone-a, .showcase-responsive) .frame-detail:nth-child(3) { --phone-top: 528; }
+}
+/* Keep the Studio section clear of the hosting badge on narrow phones. */
+@media (max-width: 440px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .iteration-3.showcase-responsive .curtain-studio-split { padding-bottom: max(6svh, 104px); }
+  .iteration-3.showcase-responsive .curtain-studio-split > img { max-height: 27svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iteration-3:is(.layout-phone-a, .showcase-responsive) .site-top .site-stack { transition: none; }
+  .iteration-3.showcase-responsive :is(.curtain-gallery, .curtain-studio) { height: auto; }
+}
+
+/* Desktop trio: all three frames share the widescreen frame's vertical edges. */
+@media (min-width: 701px) {
+  .iteration-3.layout-trio .frame-detail { height: calc(411 * var(--px)); }
+}

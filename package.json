@@ -1,0 +1,29 @@
+{
+  "name": "sator-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --workspace @sator/website",
+    "build": "npm run build --workspace @sator/website",
+    "start": "npm run start --workspace @sator/website",
+    "typecheck": "npm run typecheck --workspace @sator/website"
+  },
+  "dependencies": {
+    "dialkit": "^2.2.1",
+    "gsap": "^3.15.1",
+    "motion": "^14.14.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  },
+  "workspaces": [
+    "apps/website"
+  ]
+}

@@ -1,0 +1,127 @@
+
+.iteration-2 {
+  --font-wordmark: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Perpetua, 'Perpetua Std', Baskerville, Georgia, serif;
+  --serif-grey: #6b6b6a; /* the book's #858584, darkened for long copy on white (5.3:1) */
+  /* Landing: SATOR keeps the iteration-1 size in regular Helvetica; Beyond Bespoke replaces STUDIO in tracked Perpetua. */
+  --type-cover-name-font: var(--font-wordmark); --type-cover-name-weight: 400; --type-cover-name-tracking: .14em;
+  --type-cover-sub-font: var(--font-serif); --type-cover-sub-weight: 400; --type-cover-sub-size: clamp(15px, 1.042vw, 25px); --type-cover-sub-tracking: .12em; --type-cover-sub-case: none;
+  /* Studio: book hierarchy — Helvetica uppercase heading over subdued serif copy. */
+  --type-heading-font: var(--font-wordmark); --type-heading-weight: 400; --type-heading-size: clamp(32px, 2.4vw, 58px); --type-heading-line: 1;
+  --type-body-font: var(--font-serif); --type-body-size: clamp(18px, 1.39vw, 33px); --type-body-line: 1.75; --type-body-align: left;
+  /* Footer and returning cover share the landing roles. */
+  --type-footer-name-font: var(--font-wordmark); --type-footer-name-weight: 400; --type-footer-name-tracking: .14em;
+  --type-footer-tagline-font: var(--font-serif);
+}
+.iteration-2 .type-heading { letter-spacing: .12em; }
+.iteration-2 .type-body { color: var(--serif-grey); letter-spacing: .01em; }
+.iteration-2 .type-footer-tagline { letter-spacing: .12em; }
+.iteration-2 .cover-sub { line-height: 2.2; }
+
+/* Framed gallery: white page, fixed frames; images change by moving up inside each frame (Figma 62:159). Sizes are Figma px at 1512 wide. */
+.iteration-2 .curtain-gallery { background: var(--paper); }
+.iteration-2 .gallery-stage { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: space-between; margin-inline: auto; opacity: calc(1 - var(--gallery-out, 0) * 1.8);transform: translateY(calc(var(--gallery-out, 0) * -6svh)); }
+.iteration-2 .gallery-frame { position: relative; margin: 0; overflow: hidden; background: #eef0f0; }
+.iteration-2 .frame-image { position: absolute; inset: 0; transform: translateY(var(--frame-y, 0%)); will-change: transform; }
+.iteration-2 .frame-image > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* One pair (62:160): 839 × 472 wide and 480 × 472 detail, 53 px gap, 70 px outer margins. */
+.iteration-2.layout-pair .gallery-stage { --px: min(100vw / 1512, (var(--viewport-height, 100svh) - 180px) / 472); width: calc(1372 * var(--px)); column-gap: calc(53 * var(--px)); }
+.iteration-2.layout-pair .frame-wide { width: calc(839 * var(--px)); height: calc(472 * var(--px)); }
+.iteration-2.layout-pair .frame-detail { width: calc(480 * var(--px)); height: calc(472 * var(--px)); }
+/* Four frames (62:164): wide/detail over detail/wide, 671 × 378 and 384 × 378, 39 px gutters, 1094 px group. */
+.iteration-2.layout-grid .gallery-stage { --px: min(100vw / 1512, (var(--viewport-height, 100svh) - 150px) / 794); width: calc(1094 * var(--px)); gap: calc(38 * var(--px)) calc(39 * var(--px)); }
+.iteration-2.layout-grid .frame-wide { width: calc(671 * var(--px)); height: calc(378 * var(--px)); }
+.iteration-2.layout-grid .frame-detail { width: calc(384 * var(--px)); height: calc(378 * var(--px)); }
+.iteration-2 .gallery-static { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .iteration-2 .gallery-stage { display: none; }
+  .iteration-2 .gallery-static { display: grid; gap: 4rem; padding: 6rem 4.6vw; }
+  .iteration-2 .gallery-static-pair { display: grid; grid-template-columns: 839fr 480fr; gap: 3.5vw; align-items: stretch; }
+  .iteration-2 .gallery-static-pair img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+}
+
+/* Top identity (23 November, Figma 68:204): small uppercase SATOR top left opposite Contact once the landing is left.
+   At 1512 × 982: SATOR text box x 70, y 30, 65 × 24; Contact x 1328, y 21, 114 × 40 — both 70 px from the edges, level with the gallery. */
+.iteration-2 { --edge: 4.63vw; }
+.iteration-2 .site-contact { top: 1.39vw; right: var(--edge); }
+.iteration-2 .site-brand { position: fixed; top: calc(1.98vw); left: var(--edge); font: 400 1.1vw/1.59vw var(--font-wordmark); letter-spacing: .1em; text-transform: uppercase; color: var(--brand); transition: color var(--panel-close-dur) var(--panel-ease); }
+.iteration-2 .site-brand[data-tone=light] { color: var(--paper); }
+@media (prefers-reduced-motion: reduce) {
+  .iteration-2 .site-contact { justify-content: space-between; align-items: center; padding: 1.39vw var(--edge); }
+  .iteration-2 .site-brand { position: static; }
+}
+
+
+.iteration-2.sequence { --opening-bg: var(--brand); --opening-ink: var(--paper); }
+.iteration-2.sequence.opening-white { --opening-bg: var(--paper); --opening-ink: var(--brand); }
+.iteration-2 .curtain-opening { background: var(--opening-bg); color: var(--opening-ink); display: grid; place-items: center; }
+.iteration-2 .opening-lockup { display: flex; flex-direction: column; align-items: center; transform: translateY(calc(var(--lockup-lift, 0px) * -1)); }
+.iteration-2 .curtain-return .opening-lockup { transform: translateY(var(--return-lift, 0)); }
+.iteration-2 .lockup-mark { width: clamp(64px, 7.2vw, 173px); height: auto; }
+.iteration-2 .opening-lockup .cover-title { margin: 3.2vh 0 0; text-align: center; color: inherit; }
+.iteration-2 .opening-lockup .cover-name { margin: 0 auto; }
+.iteration-2 .opening-lockup .cover-sub { line-height: 2.2; }
+/* The opening fades in on load: symbol, then name, then claim. */
+@keyframes lockup-in { from { opacity: 0; } to { opacity: 1; } }
+.iteration-2 .curtain-opening:not(.curtain-return) :is(.lockup-mark, .cover-name, .cover-sub) { animation: lockup-in 1.4s var(--panel-ease) both; }
+.iteration-2 .curtain-opening:not(.curtain-return) .cover-name { animation-delay: .5s; }
+.iteration-2 .curtain-opening:not(.curtain-return) .cover-sub { animation-delay: 1s; }
+.iteration-2 .curtain-sketch { background: var(--paper); display: grid; place-items: center; padding: 12svh 8vw 8svh; }
+.iteration-2 .curtain-sketch img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.iteration-2 .curtain-studio-text { display: grid; place-items: center; padding: 12svh 8vw 8svh; overflow: auto; }
+.iteration-2 .curtain-studio-text .studio-copy { max-width: 46rem; }
+.iteration-2 .curtain-farewell { background: var(--paper); display: grid; place-items: center; color: var(--brand); text-align: center; }
+.iteration-2 .curtain-farewell .footer-content { transform: none; }
+/* Trio (Figma 75:238, 1728 × 1117): 384² detail | 731 × 411 widescreen | 384² detail, 60 px gaps, 54 px margins, centred on one row. */
+.iteration-2.layout-trio .gallery-stage { --px: min(100vw / 1728, (var(--viewport-height, 100svh) - 180px) / 411); width: calc(1619 * var(--px)); column-gap: calc(60 * var(--px)); flex-wrap: nowrap; align-items: center; align-content: center; }
+.iteration-2.layout-trio .frame-wide { width: calc(731 * var(--px)); height: calc(411 * var(--px)); }
+.iteration-2.layout-trio .frame-detail { width: calc(384 * var(--px)); height: calc(384 * var(--px)); }
+.iteration-2.layout-collage .gallery-stage { --px: min(100vw / 1728, var(--viewport-height, 100svh) / 1117); display: block; inset: auto; left: 50%; top: 50%; width: calc(1728 * var(--px)); height: calc(1117 * var(--px)); margin: 0; transform: translate(-50%, -50%); }
+.iteration-2.layout-collage .gallery-frame { position: absolute; }
+.iteration-2.layout-collage .frame-detail { border-radius: calc(15 * var(--px)); } /* widescreen stays square-cornered */
+.iteration-2.layout-collage .frame-wide { left: calc(190 * var(--px)); top: calc(173 * var(--px)); width: calc(1371 * var(--px)); height: calc(771 * var(--px)); }
+.iteration-2.layout-collage .frame-detail { z-index: 1; width: calc(386.4 * var(--px)); height: calc(386.4 * var(--px)); } /* 336 × 1.15 */
+.iteration-2.layout-collage .frame-detail:nth-child(1) { left: calc(55 * var(--px)); top: calc(79 * var(--px)); }
+.iteration-2.layout-collage .frame-detail:nth-child(3) { left: calc(1286.6 * var(--px)); top: calc(652.6 * var(--px)); } /* bottom right corner stays at 1673 × 1039 */
+.iteration-2.layout-collage .gallery-stage[data-flip] .frame-wide { left: calc(167 * var(--px)); }
+.iteration-2.layout-collage .gallery-stage[data-flip] .frame-detail:nth-child(1) { left: calc(1286.6 * var(--px)); }
+.iteration-2.layout-collage .gallery-stage[data-flip] .frame-detail:nth-child(3) { left: calc(55 * var(--px)); }
+.iteration-2:not(.layout-collage) .gallery-stage[data-flip] { flex-direction: row-reverse; }
+/* Header (22:18, 22:31): small symbol top left, SATOR stacked over Beyond Bespoke at the top centre, outline-only Contact top right. */
+.iteration-2 .site-top { --ink: var(--brand); --on: var(--paper); position: fixed; z-index: 50; top: 1.39vw; left: 0; right: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding: 0 2.9vw; color: var(--ink); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity var(--panel-close-dur) var(--panel-ease), visibility var(--panel-close-dur), color var(--panel-close-dur) var(--panel-ease); }
+.iteration-2 .site-top > * { pointer-events: auto; }
+.iteration-2 .site-top.is-visible { opacity: 1; visibility: visible; transition-duration: var(--panel-open-dur); }
+.iteration-2 .site-top[data-tone=light] { --ink: var(--paper); --on: var(--brand); }
+.iteration-2 .site-mark { justify-self: start; width: 1.9vw; aspect-ratio: 173 / 286; background: currentColor; -webkit-mask: url(/logo/sator-mark-black.svg) center / contain no-repeat; mask: url(/logo/sator-mark-black.svg) center / contain no-repeat; pointer-events: none; }
+.iteration-2 .site-stack { display: flex; flex-direction: column; align-items: center; gap: .55vw; }
+.iteration-2 .site-name { font: 400 1.1vw/1 var(--font-wordmark); letter-spacing: .1em; text-transform: uppercase; }
+.iteration-2 .site-claim { font: 400 1vw/1 var(--font-serif); letter-spacing: .12em; opacity: .8; }
+.iteration-2 .site-top .contact-group { justify-self: end; flex-wrap: nowrap; }
+.iteration-2 .site-top .copy-button { display: none; }
+.iteration-2 .site-top .contact-group[data-tone] { --rest-bg: transparent; --rest-fg: var(--ink); --hover-bg: var(--ink); --hover-fg: var(--on); }
+.iteration-2 .site-top .contact-group[data-tone] .contact-button { width: auto; height: auto; min-height: 0; padding: .45vw 1vw; border: 1px solid var(--ink); border-radius: 2px; background: transparent; color: var(--ink); font-size: max(10px, .72vw); line-height: 1; letter-spacing: .08em; }
+.iteration-2 .site-top .contact-group[data-tone] .contact-button::before { inset: -1px; background: var(--ink); }
+.iteration-2 .site-top .contact-group[data-tone] .contact-label { height: 1em; }
+.iteration-2 .site-top .contact-group[data-tone] .contact-label > span + span { color: var(--on); }
+.iteration-2 .site-top .contact-group[data-tone] .contact-button:is(:hover, :focus-visible) { color: var(--on); border-color: var(--ink); }
+.iteration-2 .site-top .contact-group[data-tone] .contact-button:active { transform: scale(.97); }
+.iteration-2 .site-top .contact-status { position: absolute; right: 0; top: calc(100% + 12px); width: 230px; padding: 12px; color: var(--brand); background: var(--paper); }
+.iteration-2 .site-top .contact-status:empty { display: none; }
+/* Studio (22:35): two columns, STUDIO heading and copy left, one image right. */
+.iteration-2 .curtain-studio-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 7vw; align-items: center; padding: 14svh 10vw 10svh 14vw; background: var(--paper); }
+.iteration-2 .curtain-studio-split .studio-copy { max-width: none; margin: 0; text-align: left; }
+.iteration-2 .curtain-studio-split .studio-copy h2 { margin: 0 0 .9em; }
+.iteration-2 .curtain-studio-split > img { width: 100%; max-height: 74svh; object-fit: contain; }
+@media (max-width: 700px) { .iteration-2 .curtain-studio-split { grid-template-columns: 1fr; padding: 14svh 6vw 6svh; overflow: auto; } }
+/* SCROLL cue, bottom centre, balancing the top group (18:55). */
+.iteration-2 .scroll-cue { position: fixed; z-index: 50; bottom: 3.2svh; left: 50%; display: flex; flex-direction: column; align-items: center; gap: .6em; transform: translateX(-50%); color: var(--brand); font: 400 11px/1 var(--font-wordmark); letter-spacing: .24em; text-transform: uppercase; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--panel-close-dur) var(--panel-ease), visibility var(--panel-close-dur), color var(--panel-close-dur) var(--panel-ease); }
+.iteration-2 .scroll-cue.is-visible { opacity: .85; visibility: visible; transition-duration: var(--panel-open-dur); }
+.iteration-2 .scroll-cue[data-tone=light] { color: var(--paper); }
+@media (prefers-reduced-motion: reduce) {
+  .iteration-2 .curtain-opening :is(.lockup-mark, .cover-name, .cover-sub) { animation: none; }
+  .iteration-2 .site-top { position: sticky; padding: 1.39vw var(--edge); opacity: 1; visibility: visible; background: var(--paper); color: var(--brand); }
+  .iteration-2 .scroll-cue { display: none; }
+  .iteration-2 .gallery-static { grid-template-columns: repeat(2, 1fr); }
+  .iteration-2 .gallery-static img { width: 100%; height: auto; }
+}
