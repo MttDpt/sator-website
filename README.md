@@ -1,18 +1,13 @@
 # SATOR Studio website
 
-A responsive, image-led website for SATOR Studio's M6725 yacht concept, featuring selected renders, a concept sketch and studio introduction.
+A responsive website for SATOR Studio’s M6725 yacht concept, with a scroll-led introduction, renders and video, a concept sketch and a studio section.
 
-![M6725 yacht at sea](apps/website/public/images/ws-yacht-sea.webp)
-
-| Aerial view | Beach club |
+| Desktop | Mobile |
 | --- | --- |
-| ![Aerial view of the yacht](apps/website/public/images/ws-yacht-aerial.webp) | ![Yacht beach club](apps/website/public/images/ws-beach-club.webp) |
+| <img src="docs/previews/desktop.jpg" alt="SATOR website on desktop" width="600"> | <img src="docs/previews/mobile.jpg" alt="SATOR website on mobile" width="220"> |
 
-## Videos
-
-- [Yacht at sea](apps/website/public/videos/ws-yacht-sea.mp4)
-- [Aerial view](apps/website/public/videos/ws-yacht-aerial.mp4)
+[Sea sequence](apps/website/public/videos/ws-yacht-sea.mp4) · [Aerial sequence](apps/website/public/videos/ws-yacht-aerial.mp4)
 
 ## Run locally
 
-Install Node.js 24 and run `npm ci`, then `npm run dev`. Use `npm run build` for a production build.
+With Node.js 24 or newer, run `npm ci` and `npm run dev`. For the production build, run `npm run build` then `npm run start`. Run `npm run typecheck` to check the TypeScript source.
